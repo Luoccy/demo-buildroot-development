@@ -21,6 +21,18 @@ All heavy lifting is done by GStreamer and the Rockchip plugins already provided
 
 > Important: the official SDK `RK3576_Linux6.1_BL01_v1.2.0` is **not publicly downloadable**. Please contact Quectel technical support to request it.
 
+### Demo Repository
+
+Clone this demo project with git (the repository URL is a placeholder and will be published later):
+
+```bash
+sudo apt update
+sudo apt install -y git
+git clone https://github.com/<GITHUB_REPO>/demo-buildroot-media.git
+```
+
+After cloning you get the `demo-buildroot-media` directory; the external tree is at `demo-buildroot-media/m2-official-media/external`. Replace `/path/to/m2-official-media` in the commands below with this actual path.
+
 ### Required SDK packages
 
 The official M2 defconfig enables these by default. If they are missing, enable them in `menuconfig`:

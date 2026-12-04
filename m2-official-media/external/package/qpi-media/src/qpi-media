@@ -49,6 +49,29 @@ stop_all() {
     [ -n "$p" ] && kill $p 2>/dev/null
 }
 
+# 把用户传入的路径转成绝对路径，兼容相对路径与手工输入的 file:// URI
+abs_path() {
+    p=$1
+    case "$p" in
+        file://*) p=${p#file://} ;;
+    esac
+    case "$p" in
+        /*) ;;
+        *) p="$(pwd)/$p" ;;
+    esac
+    readlink -f "$p" 2>/dev/null || echo "$p"
+}
+
+# 校验文件参数并输出绝对路径；不存在时返回非 0
+need_file() {
+    f=$(abs_path "$1")
+    if [ ! -f "$f" ]; then
+        echo "qpi-media: 文件不存在: $1" >&2
+        return 1
+    fi
+    echo "$f"
+}
+
 case "$1" in
     info)
         echo "== 音频设备 (ALSA) =="
@@ -72,17 +95,17 @@ case "$1" in
             audioresample ! "$(asink)" >/dev/null 2>&1
         ;;
     play)
-        [ -f "$2" ] || { echo "qpi-media: 文件不存在: $2" >&2; exit 1; }
-        gst-launch-1.0 playbin uri="file://$2" \
+        f=$(need_file "$2") || exit 1
+        gst-launch-1.0 playbin uri="file://$f" \
             video-sink="$(vsink)" audio-sink="$(asink)"
         ;;
     audio)
-        [ -f "$2" ] || { echo "qpi-media: 文件不存在: $2" >&2; exit 1; }
-        gst-launch-1.0 playbin uri="file://$2" audio-sink="$(asink)"
+        f=$(need_file "$2") || exit 1
+        gst-launch-1.0 playbin uri="file://$f" audio-sink="$(asink)"
         ;;
     video)
-        [ -f "$2" ] || { echo "qpi-media: 文件不存在: $2" >&2; exit 1; }
-        gst-launch-1.0 playbin uri="file://$2" \
+        f=$(need_file "$2") || exit 1
+        gst-launch-1.0 playbin uri="file://$f" \
             video-sink="$(vsink)" audio-sink="$(asink)"
         ;;
     stop)

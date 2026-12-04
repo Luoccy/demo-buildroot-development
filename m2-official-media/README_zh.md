@@ -21,6 +21,18 @@ Copyright © Quectel Wireless Solutions Co., Ltd. 2026. All rights reserved.
 
 > 重要：本示例依赖的官方 SDK `RK3576_Linux6.1_BL01_v1.2.0` 不提供公开下载，需要**联系移远技术支持申请获取**。
 
+### demo工程获取
+
+在编译机上使用 git 克隆本 demo 工程（仓库地址为占位符，正式发布后替换）：
+
+```bash
+sudo apt update
+sudo apt install -y git
+git clone https://github.com/<GITHUB_REPO>/demo-buildroot-media.git
+```
+
+克隆完成后生成 `demo-buildroot-media` 目录，外部树位于 `demo-buildroot-media/m2-official-media/external`；后续命令中的 `/path/to/m2-official-media` 请替换为该实际路径。
+
 ### 依赖的 SDK 软件包
 
 官方 M2 defconfig 默认已开启以下选项；若缺失，可在 `menuconfig` 中启用：
