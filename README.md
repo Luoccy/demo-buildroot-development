@@ -12,6 +12,7 @@ This repository is dedicated to storing and demonstrating Buildroot development 
 | m2-official-bsp | BSP control | Drives PWM0 through the Linux PWM sysfs interface to blink the onboard USER LED at 1 Hz, demonstrating board-level PWM control. |
 | m2-official-media | Audio/video playback | Audio/video playback based on GStreamer and Rockchip MPP hardware decoding; video is output to kmssink/waylandsink and audio is played through the onboard ES8389. |
 | m2-official-net | Network communication | Shows eth0/wlan0 status, scans and connects to Wi-Fi hotspots, and tests link bandwidth with iperf3. |
+| m2-official-ai | AI inference | Runs a self-implemented YOLOv5 pipeline on the NPU (preprocess/quantize/postprocess/NMS/draw) and also provides benchmark, MobileNet classification and vendor-reference detection commands. |
 
 ## Usage
 

@@ -12,6 +12,7 @@
 | m2-official-bsp | BSP 控制 | 通过 Linux PWM sysfs 控制 PWM0，让板载 USER LED 以 1 Hz 闪烁，演示板级 PWM 控制能力。 |
 | m2-official-media | 音视频播放 | 基于 GStreamer 与 Rockchip MPP 硬件解码的音视频播放示例，视频输出到 kmssink/waylandsink，音频经板载 ES8389 播放。 |
 | m2-official-net | 网络通信 | 查看 eth0/wlan0 状态、扫描并连接 Wi-Fi 热点、使用 iperf3 测试链路带宽。 |
+| m2-official-ai | AI 推理 | 在 NPU 上运行自实现的 YOLOv5 全链路推理（预处理/量化/后处理/NMS/画框），并提供基准测试、MobileNet 分类与厂商检测对比命令。 |
 
 ## 使用说明
 
