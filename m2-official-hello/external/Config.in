@@ -1,3 +1,0 @@
-menu "Quectel Pi M2 Hello World demo"
-source "$BR2_EXTERNAL_QPIHELLO_PATH/package/qpi-hello/Config.in"
-endmenu

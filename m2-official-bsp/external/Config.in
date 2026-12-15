@@ -1,3 +1,0 @@
-menu "Quectel Pi M2 BSP demo"
-source "$BR2_EXTERNAL_QPIBSP_PATH/package/qpi-led/Config.in"
-endmenu

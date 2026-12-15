@@ -1,3 +1,0 @@
-menu "Quectel Pi M2 AI demo"
-source "$BR2_EXTERNAL_QPIAI_PATH/package/qpi-ai/Config.in"
-endmenu
